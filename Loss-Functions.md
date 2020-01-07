@@ -12,7 +12,7 @@ EasyCNTK имеет несколько стандартных функций п�
 ### Пример реализации функции потерь BiasError
 Функция потерь BiasError представляет собой среднюю ошибку смещения и вычисляется по формуле: `BiasError = E(x-y)`, где для каждого значения факта `y` и прогноза `x` вычисляется абсолютная разница и усредняется для всех наблюдений. В EasyCNTK достаточно реализовать вычислительную логику для одного наблюдения. 
 
-```
+```csharp
 public sealed class BiasError : Loss
 {
     public override Function GetLoss(Variable prediction, Variable targets, DeviceDescriptor device)
