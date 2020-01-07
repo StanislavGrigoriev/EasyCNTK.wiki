@@ -13,7 +13,7 @@ EasyCNTK имеет несколько стандартных слоев, а т�
 Для использования собственных слоев необходимо реализовать абстрактный класс [Layer](https://github.com/StanislavGrigoriev/EasyCNTK/blob/master/Source/EasyCNTK/Layers/Layer.cs).
 ### Пример реализации слоя Flatten
 Flatten разворачивает выходной тензор в вектор (плоское представление).
-```
+```csharp
 public sealed class Flatten : Layer
 {
     public override Function Create(Function input, DeviceDescriptor device)
