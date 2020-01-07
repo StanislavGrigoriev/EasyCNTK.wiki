@@ -5,7 +5,7 @@ EasyCNTK на текущий момент поддерживает 2 вида а
 Стандартная архитектура применяемая в большинстве типовых задач глубокого обучения. Модель имеет один вход и один выход, сигнал последовательно передается от первого слоя к последнему. Реализуется классом [Sequential](https://github.com/StanislavGrigoriev/EasyCNTK/blob/master/Source/EasyCNTK/Sequential.cs).
 
 Здесь создается последовательная модель с одним входом размерности 10, тремя Dense слоями по 10, 5, 1 нейронов соответственно. Везде функция активации Tanh. 
-```
+```csharp
 var model = new Sequential<double>(DeviceDescriptor.CPUDevice, new[] { 10 });
 model.Add(new Dense(10, new Tanh()));
 model.Add(new Dense(5, new Tanh()));
@@ -19,7 +19,7 @@ model.Add(new Dense(1, new Tanh()));
 * Ветвь **Second** имеет 3 слоя Dense по 10, 8, 4 нейрона соответственно, везде активация Relu.
 * Ветвь **Third** имеет 3 слоя Dense по 20, 15, 8 нейронов соответственно, везде активация PRelu.
 
-```
+```csharp
 var model = new SequentialMultiOutput<float>(DeviceDescriptor.GPUDevice(0), new[] { 10 });
 model.Add(new Dense(10, new ReLU()));
 model.Add(new Dense(10, new ReLU()));
@@ -43,7 +43,7 @@ model.AddToBranch("Third", new Dense(8, new PReLU()));
 Shortcut Connections (SC) - это техника проброса выхода слоя без изменения мимо нескольких последующих слоев, с целью ускорения обучения и устранения проблемы затухающих градиентов в глубоких сетях. Подобная техника используется в ResNet. EasyCNTK поддерживает этот механизм для создания неограниченного числа SC в одной модели, размер SC не ограничен, можно пробросить вход сразу на выход мимо всех слоев модели.
 
 Здесь создается модель с двумя SC: **SC1** и **SC2**. Обратите внимание, что **SC2** имеет две выходные точки: в середине и в конце модели.
-```
+```csharp
 var model = new Sequential<double>(DeviceDescriptor.CPUDevice, new[] { 10 });
 model.Add(new Dense(10, new Tanh()));
 model.Add(new Dense(10, new Tanh()));
